@@ -1,0 +1,5 @@
+.seen-free-models.json
+.env
+.env.*
+!.env.example
+node_modules/
