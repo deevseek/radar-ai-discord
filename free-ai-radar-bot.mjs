@@ -37,7 +37,7 @@ async function sendDiscord(models) {
     value: [
       `ID: \`${model.id}\``,
       `Konteks: ${Number(model.context_length || 0).toLocaleString("id-ID")} token`,
-      model.description ? String(model.description).slice(0, 500) : null,
+      model.description ? String(model.description).slice(0, 250) : null,
     ].filter(Boolean).join("\n").slice(0, 1024),
     inline: false,
   }));
@@ -76,8 +76,10 @@ async function main() {
   if (!Array.isArray(payload.data)) throw new Error("Format katalog OpenRouter tidak sesuai.");
 
   const freeModels = payload.data.filter((model) => {
-    const promptFree = Number(model.pricing?.prompt) === 0;
-    const completionFree = Number(model.pricing?.completion) === 0;
+    const prompt = model.pricing?.prompt;
+    const completion = model.pricing?.completion;
+    const promptFree = prompt !== undefined && prompt !== null && Number(prompt) === 0;
+    const completionFree = completion !== undefined && completion !== null && Number(completion) === 0;
     return Boolean(model.id) && promptFree && completionFree;
   });
 
